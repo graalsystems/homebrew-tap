@@ -28,7 +28,7 @@ jobs:
       - name: Commit when it changed
         run: |
           if git diff --quiet; then echo "Formula already current."; exit 0; fi
-          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/tranibor.rb)
+          version=$(sed -n 's#.*/releases/download/v\([^/]*\)/.*#\1#p' Formula/tranibor.rb | head -1)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "tranibor ${version}"

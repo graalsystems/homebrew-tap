@@ -2,7 +2,6 @@
 class Tranibor < Formula
   desc "CLI for Tranibor, the open-source platform of governed AI agents"
   homepage "https://github.com/graalsystems/tranibor"
-  version "0.33.1"
   license "Apache-2.0"
 
   on_macos do

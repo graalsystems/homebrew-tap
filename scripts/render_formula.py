@@ -50,7 +50,6 @@ def render(manifest: dict) -> str:
         "class Tranibor < Formula\n"
         '  desc "CLI for Tranibor, the open-source platform of governed AI agents"\n'
         f'  homepage "{REPO}"\n'
-        f'  version "{version}"\n'
         '  license "Apache-2.0"\n'
         "\n" + "\n\n".join(blocks) + "\n"
         "\n"
