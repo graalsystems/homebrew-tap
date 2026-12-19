@@ -1,0 +1,33 @@
+# Installs the formula on Linux and macOS, runs its test and the strict audit.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_run:
+    workflows: [bump]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Homebrew/actions/setup-homebrew@master
+      - name: Install from this checkout
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew tap graalsystems/tap "$GITHUB_WORKSPACE"
+          brew install graalsystems/tap/tranibor
+          tranibor --version
+          brew test graalsystems/tap/tranibor
+          brew audit --strict graalsystems/tap/tranibor

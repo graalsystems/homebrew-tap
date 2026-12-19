@@ -1,0 +1,35 @@
+# Follows Tranibor's releases: renders the formula from the latest release's manifest.json and
+# commits it when the version or a digest changed. Runs every six hours and on demand.
+name: bump
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render the formula from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo graalsystems/tranibor --pattern manifest.json --dir "$RUNNER_TEMP"
+          python3 scripts/render_formula.py "$RUNNER_TEMP/manifest.json" > Formula/tranibor.rb
+      - name: Commit when it changed
+        run: |
+          if git diff --quiet; then echo "Formula already current."; exit 0; fi
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/tranibor.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "tranibor ${version}"
+          git push
