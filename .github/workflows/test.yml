@@ -22,11 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: Homebrew/actions/setup-homebrew@main
-      - name: Install from this checkout
+      - name: Install from this checkout (setup-homebrew taps it)
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          brew tap graalsystems/tap "$GITHUB_WORKSPACE"
           brew install graalsystems/tap/tranibor
           tranibor --version
           brew test graalsystems/tap/tranibor
