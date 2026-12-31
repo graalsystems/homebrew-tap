@@ -6,23 +6,23 @@ class Tranibor < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.11/tranibor-macos-arm64"
-      sha256 "54e50732b3b8e92ee5fc86bb7ce9e9771993d300dd9800a30a55ab8582f76164"
+      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.12/tranibor-macos-arm64"
+      sha256 "f47993331f705dc5be89bdda145d0ea3b75b4fc83b208e6c454bbb36ff9b84ca"
     end
     on_intel do
-      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.11/tranibor-macos-x86_64"
-      sha256 "d73fb0e10db733a028abf840b64f0d2a68ad906bd39a1b6ad58b7d3f7110030a"
+      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.12/tranibor-macos-x86_64"
+      sha256 "9ddccb2caf20bf77e54a005eaae973c6a1f54d2595fa2a54c2daa4b3eef0ec79"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.11/tranibor-linux-arm64"
-      sha256 "ceed005310aac876fb60aacf52385f3230d94d0b823a077fb5c45d11930c64c2"
+      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.12/tranibor-linux-arm64"
+      sha256 "3a3278efa35a8ab77854f51c5953eb271919e49946c897acba302c0ff74e3b00"
     end
     on_intel do
-      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.11/tranibor-linux-x86_64"
-      sha256 "2a83eb27ceb11a552e340c922d522c0458328e035df019ed731055ee94fba7c3"
+      url "https://github.com/graalsystems/tranibor/releases/download/v0.34.12/tranibor-linux-x86_64"
+      sha256 "953c1e7cf539fa7fde7a44e40e5ff07dd9b083b701faf0671c9f41b44ecb07ca"
     end
   end
 
